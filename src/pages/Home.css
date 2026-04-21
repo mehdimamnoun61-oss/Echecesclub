@@ -1,0 +1,342 @@
+.home { flex: 1; }
+
+/* ═══════════════════════════════════════════
+   HERO — Full-screen chessboard
+═══════════════════════════════════════════ */
+.hero-board-section {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* ── 8×8 interactive grid background ── */
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  z-index: 0;
+}
+
+.hg-cell {
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+}
+.hg-light { background: #0f172a; }
+.hg-dark  { background: #0d1e3a; }
+
+/* Hover glow — neon blue square */
+.hg-cell.hg-lit {
+  background: rgba(0, 170, 255, 0.12) !important;
+  box-shadow: inset 0 0 28px rgba(0, 170, 255, 0.18),
+              inset 0 0 8px  rgba(0, 212, 255, 0.12);
+}
+
+/* ── Gradient overlay for readability ── */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 60% 80% at 20% 50%, rgba(11,29,58,0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 70% at 75% 50%, rgba(0,50,120,0.25) 0%, transparent 65%),
+    linear-gradient(to bottom, rgba(11,29,58,0.3) 0%, rgba(11,29,58,0.15) 50%, rgba(11,29,58,0.5) 100%);
+  pointer-events: none;
+}
+
+/* ── Content layer ── */
+.hero-content-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+/* ── Glassmorphism card ── */
+.hero-glass {
+  background: rgba(11, 29, 58, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 48px 44px;
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: fadeIn 0.7s ease both;
+}
+
+/* Badge */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212, 175, 55, 0.12);
+  color: #eab308;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  margin-bottom: 22px;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #eab308;
+  box-shadow: 0 0 6px #eab308;
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+/* Title */
+.hero-title {
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin-bottom: 18px;
+  color: #fff;
+}
+.hero-title-accent {
+  background: linear-gradient(135deg, #eab308 0%, #fde047 50%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(234,179,8,0.4));
+}
+
+/* Subtitle */
+.hero-subtitle {
+  color: #94a3b8;
+  font-size: 16px;
+  line-height: 1.75;
+  margin-bottom: 32px;
+  max-width: 420px;
+}
+
+/* CTA buttons */
+.hero-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.hero-btn-primary {
+  box-shadow: 0 4px 24px rgba(234, 179, 8, 0.45) !important;
+}
+
+/* Mini stats row */
+.hero-mini-stats {
+  display: flex;
+  gap: 28px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hero-mini-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hero-mini-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: #eab308;
+  line-height: 1;
+}
+.hero-mini-lbl {
+  font-size: 11px;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+}
+
+/* ── Crystal Knight right side ── */
+.hero-knight-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.9s ease 0.2s both;
+}
+
+/* Ambient glow behind knight */
+.hero-knight-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(30, 111, 196, 0.28) 0%,
+    rgba(13, 61, 122, 0.15) 40%,
+    transparent 70%
+  );
+  filter: blur(28px);
+  animation: pulse-knight 4s ease-in-out infinite;
+}
+
+/* Floating animation */
+.hero-knight-float {
+  position: relative;
+  z-index: 1;
+  animation: knight-float 5s ease-in-out infinite;
+}
+
+.hero-logo-img {
+  width: 280px;
+  height: 280px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter:
+    drop-shadow(0 20px 40px rgba(13, 61, 122, 0.6))
+    drop-shadow(0 0 50px rgba(30, 111, 196, 0.4));
+}
+
+/* ═══════════════════════════════════════════
+   STATS SECTION
+═══════════════════════════════════════════ */
+.stats-section { padding: 48px 60px; }
+.stats-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* ═══════════════════════════════════════════
+   HOME GRID (top + tournoi)
+═══════════════════════════════════════════ */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 60px 48px;
+}
+
+.top-players { display: flex; flex-direction: column; gap: 10px; }
+.top-player {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+.top-player:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.07); }
+.rank-badge { font-size: 18px; width: 28px; text-align: center; flex-shrink: 0; }
+.player-info { flex: 1; min-width: 0; }
+.player-name { font-size: 14px; font-weight: 600; color: #fff; }
+.player-city { font-size: 12px; color: #6b7280; }
+.player-elo  { font-size: 16px; font-weight: 800; color: #eab308; }
+
+.tournament-preview h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.tournament-desc { color: #94a3b8; font-size: 14px; margin-bottom: 16px; line-height: 1.6; }
+.tournament-meta { display: flex; flex-direction: column; gap: 8px; }
+.tournament-meta span { font-size: 13px; color: #94a3b8; }
+
+/* ═══════════════════════════════════════════
+   LESSONS
+═══════════════════════════════════════════ */
+.home-lessons {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 60px 72px;
+}
+.lessons-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.lesson-card {
+  text-decoration: none;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: all 0.2s ease;
+}
+.lesson-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212,175,55,0.4);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 20px rgba(212,175,55,0.15);
+  text-decoration: none;
+}
+.lesson-icon { font-size: 30px; }
+.lesson-card h3 { font-size: 15px; font-weight: 700; color: #fff; }
+.lesson-card p  { font-size: 13px; color: #94a3b8; line-height: 1.6; flex: 1; }
+
+/* ═══════════════════════════════════════════
+   KEYFRAMES
+═══════════════════════════════════════════ */
+@keyframes knight-float {
+  0%, 100% { transform: translateY(0px)   rotate(0deg); }
+  30%       { transform: translateY(-18px) rotate(1deg); }
+  60%       { transform: translateY(-10px) rotate(-0.5deg); }
+}
+
+@keyframes pulse-knight {
+  0%, 100% { opacity: 0.7; transform: scale(1);    }
+  50%       { opacity: 1;   transform: scale(1.08); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 4px #eab308; }
+  50%       { box-shadow: 0 0 10px #eab308, 0 0 20px rgba(234,179,8,0.5); }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .hero-inner { padding: 60px 32px; gap: 32px; }
+  .stats-section, .home-grid, .home-lessons { padding-left: 32px; padding-right: 32px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-title { font-size: 40px; }
+}
+
+@media (max-width: 768px) {
+  .hero-board-section { min-height: auto; }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding: 40px 20px 48px;
+    gap: 40px;
+    text-align: center;
+  }
+  .hero-glass { padding: 32px 24px; }
+  .hero-title { font-size: 32px; }
+  .hero-subtitle { font-size: 15px; max-width: 100%; }
+  .hero-btns { justify-content: center; }
+  .hero-mini-stats { justify-content: center; }
+
+  /* Reduce grid to 4×4 on mobile for perf */
+  .hero-grid-bg {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+  }
+  .hero-grid-bg .hg-cell:nth-child(n+33) { display: none; }
+
+  .hero-knight-wrap { order: -1; }
+  .hero-knight-float { transform: scale(0.75); }
+
+  .stats-section, .home-grid, .home-lessons { padding-left: 16px; padding-right: 16px; }
+  .home-grid { grid-template-columns: 1fr; }
+  .lessons-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 26px; }
+  .hero-glass { padding: 24px 18px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
